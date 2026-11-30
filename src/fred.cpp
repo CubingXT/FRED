@@ -1,8 +1,7 @@
 #include "main.h" // IWYU pragma: keep
 
-// NERF Values (reduce motor speed to make it more even)
-static constexpr double LEFT_MOTOR_NERF = 0.9;
-static constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
+// Magic number for left motor
+constexpr double LEFT_MOTOR_NERF = 0.9;
 
 static constexpr std::array<double, 4> GEAR_MULTIPLES = {
     3.0,
@@ -54,7 +53,7 @@ void fred::updateArm() {
         armRight.move(-127);
     } else if (ctrlr::pressing(ctrlr::R1)) {
         armLeft.move(72);
-        armRight.move(floor(72 * RIGHT_ARM_LOWER_NERF));
+        armRight.move(floor(72));
     } else {
         armLeft.brake();
         armRight.brake();
