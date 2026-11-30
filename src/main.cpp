@@ -8,7 +8,6 @@ void initialize() {
 	rightDrive.set_brake_mode_all(COAST);
 	armLeft.set_brake_mode(HOLD);
 	armRight.set_brake_mode(HOLD);
-	for (int i = 0; i < 4; i++) fred::gearDown();
 	inertialSensor.reset(pros::competition::is_connected());
 }
 
