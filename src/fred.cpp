@@ -1,7 +1,7 @@
 #include "main.h" // IWYU pragma: keep
 
 // Magic number for left motor
-constexpr double LEFT_MOTOR_NERF = 0.9;
+static constexpr double LEFT_MOTOR_NERF = 0.9;
 
 static constexpr std::array<double, 4> GEAR_MULTIPLES = {
     3.0,
