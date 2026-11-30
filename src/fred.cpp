@@ -1,13 +1,10 @@
 #include "main.h" // IWYU pragma: keep
 
-// Magic number for left motor
-constexpr double LEFT_MOTOR_NERF = 0.9;
+// NERF Values (reduce motor speed to make it more even)
+static constexpr double LEFT_MOTOR_NERF = 0.9;
+static constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
 
-// Magic number for arm lowering
-constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
-
-// Array of values for the gearshift
-constexpr std::array<double, 4> GEAR_MULTIPLES = {
+static constexpr std::array<double, 4> GEAR_MULTIPLES = {
     3.0,
     2.0,
     1.5,
@@ -17,7 +14,7 @@ constexpr std::array<double, 4> GEAR_MULTIPLES = {
 int gear = 0;
 
 // Decreases the gear
-void fred::gearDown() {
+void gearDown() {
     gear--;
     if (gear <= 0) gear = 0;
     // Displays current gear to the user
@@ -25,23 +22,29 @@ void fred::gearDown() {
 }
 
 // Increases the gear
-void fred::gearUp() {
+void gearUp() {
     gear++;
     if (gear >= 4) gear = 3;
     // Displays current gear to the user
     ctrlr::print(0, 0, "gear: " + std::to_string(gear + 1));
 }
 
+void openClaw() { claw.set_value(true); }
+
+void closeClaw() { claw.set_value(false); }
+
 // Moves wheels on robot based off of controller joysstick positions
 void fred::updateDrive() {
+    ctrlr::pressed(ctrlr::DOWN, gearDown);
+    ctrlr::pressed(ctrlr::UP, gearUp);
     leftDrive.move(ctrlr::getStick(ctrlr::LS_Y) * LEFT_MOTOR_NERF / GEAR_MULTIPLES[gear]);
     rightDrive.move(ctrlr::getStick(ctrlr::RS_Y) / GEAR_MULTIPLES[gear]);
 }
 
 // Opens or closes claw
 void fred::updateClaw() {
-    ctrlr::pressed(ctrlr::L2, fred::closeClaw);
-    ctrlr::pressed(ctrlr::R2, fred::openClaw);
+    ctrlr::pressed(ctrlr::L2, closeClaw);
+    ctrlr::pressed(ctrlr::R2, openClaw);
 }
 
 // Controls arm
@@ -56,10 +59,4 @@ void fred::updateArm() {
         armLeft.brake();
         armRight.brake();
     }
-}
-
-// Changes gear up or down
-void fred::updateGear() {
-    ctrlr::pressed(ctrlr::DOWN, fred::gearDown);
-    ctrlr::pressed(ctrlr::UP, fred::gearUp);
 }

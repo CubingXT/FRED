@@ -1,7 +1,6 @@
 #include "main.h"
 
 void autonomous() {
-    for (int i = 0; i < 4; i++) fred::gearDown();
     while(inertialSensor.is_calibrating()) { pros::delay(2); }
 
     // move forward

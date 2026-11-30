@@ -1,5 +1,7 @@
 #include "main.h" 
 
+static constexpr bool BLOCKING = true;
+
 // Reset robot
 void initialize() {
 	ctrlr::clear();
@@ -8,11 +10,10 @@ void initialize() {
 	rightDrive.set_brake_mode_all(COAST);
 	armLeft.set_brake_mode(HOLD);
 	armRight.set_brake_mode(HOLD);
-	inertialSensor.reset(pros::competition::is_connected());
+	inertialSensor.reset(BLOCKING);
 }
 
 void disabled() {}
-
 void competition_initialize() {}
 
 // User control
@@ -21,7 +22,6 @@ void opcontrol() {
 		fred::updateDrive();
 		fred::updateClaw();
 		fred::updateArm();
-		fred::updateGear();
 		pros::delay(20);
 	}
 }
