@@ -1,4 +1,5 @@
 #include "main.h" // IWYU pragma: keep
+#include <sys/types.h>
 
 // Stops all motors on both sides of the drivetrain immediately
 void brakeDrive() { 
@@ -11,7 +12,7 @@ void tareDrive() {
     rightDrive.tare_position_all();
 }
 
-void drive_straight(double target_inches, int max_speed, int timeout_ms) {
+void drive_straight(double target_inches, int max_speed, u_int32_t timeout_ms) {
 
     // Tuning constants (Proportional gains)
     constexpr double kP_drive = 0.5;   // Controls forward/backward speed based on remaining distance
@@ -57,7 +58,7 @@ void drive_straight(double target_inches, int max_speed, int timeout_ms) {
     brakeDrive();
 }
 
-void turn_to_angle(double target_angle, int max_speed, int timeout_ms) {
+void turn_to_angle(double target_angle, int max_speed, u_int32_t timeout_ms) {
     u_int32_t timestamp = pros::millis();
     
     // Reset motor encoders to 0 before starting
