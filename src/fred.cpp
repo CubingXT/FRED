@@ -35,16 +35,16 @@ void closeClaw() { claw.set_value(false); }
 
 // Moves wheels on robot based off of controller joysstick positions
 void fred::updateDrive() {
-    ctrlr::pressed(ctrlr::DOWN, gearDown);
-    ctrlr::pressed(ctrlr::UP, gearUp);
+    if(ctrlr::pressed(ctrlr::DOWN)) gearDown();
+    if(ctrlr::pressed(ctrlr::UP)) gearUp();
     leftDrive.move(ctrlr::getStick(ctrlr::LS_Y) * LEFT_MOTOR_NERF / GEAR_MULTIPLES[gear]);
     rightDrive.move(ctrlr::getStick(ctrlr::RS_Y) / GEAR_MULTIPLES[gear]);
 }
 
 // Opens or closes claw
 void fred::updateClaw() {
-    ctrlr::pressed(ctrlr::L2, closeClaw);
-    ctrlr::pressed(ctrlr::R2, openClaw);
+    if(ctrlr::pressed(ctrlr::L2)) closeClaw();
+    if(ctrlr::pressed(ctrlr::R2)) openClaw();
 }
 
 // Controls arm
