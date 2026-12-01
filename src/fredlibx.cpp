@@ -1,5 +1,4 @@
 #include "main.h" // IWYU pragma: keep
-#include <sys/types.h>
 
 // Stops all motors on both sides of the drivetrain immediately
 void brakeDrive() { 

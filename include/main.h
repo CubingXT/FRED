@@ -77,6 +77,7 @@ void opcontrol(void);
 #include <array> // IWYU pragma: keep
 #include <string> // IWYU pragma: keep
 #include <cmath> // IWYU pragma: keep
+#include <sys/types.h>
 #endif
 
 #endif  // _PROS_MAIN_H_
