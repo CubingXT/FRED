@@ -12,7 +12,7 @@ void tareDrive() {
     rightDrive.tare_position_all();
 }
 
-void drive_straight(double target_inches, int max_speed, u_int32_t timeout_ms) {
+void fredlibx::drive_straight(double target_inches, int max_speed, u_int32_t timeout_ms) {
 
     // Tuning constants (Proportional gains)
     constexpr double kP_drive = 0.5;   // Controls forward/backward speed based on remaining distance
@@ -58,7 +58,7 @@ void drive_straight(double target_inches, int max_speed, u_int32_t timeout_ms) {
     brakeDrive();
 }
 
-void turn_to_angle(double target_angle, int max_speed, u_int32_t timeout_ms) {
+void fredlibx::turn_to_angle(double target_angle, int max_speed, u_int32_t timeout_ms) {
     u_int32_t timestamp = pros::millis();
     
     // Reset motor encoders to 0 before starting
@@ -108,7 +108,7 @@ void turn_to_angle(double target_angle, int max_speed, u_int32_t timeout_ms) {
  * @param speed Motor power (-127 to 127). Positive moves up, negative moves down.
  * @param time  Duration to run the motors in milliseconds.
  */
-void moveArm(int speed, int time) {
+void fredlibx::moveArm(int speed, int time) {
     armLeft.move(speed);
     
     // If speed is positive (lifting), scale right motor to 70% to keep arm level;
