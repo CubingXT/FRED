@@ -1,4 +1,80 @@
 #include "main.h" // IWYU pragma: keep
+#include <cmath>
+
+constexpr double ODOM_WHEEL_DIAM = 2.75;
+
+constexpr double ROTATION_OFFSET_Y = 5.5; // inches the rotational wheel is from the center
+
+constexpr double FORWORD_OFFSET_X = 4;    // inches the f/b wheel is from the x_center
+constexpr double FORWORD_OFFSET_Y = 5;    // inches the f/b wheel is from the y_center
+
+// BOTH
+constexpr double ODOM_DEG_TO_INCHES = 360 / (M_PI*ODOM_WHEEL_DIAM); // how many deg is one inch
+
+// F/B:
+const double ODOM_FORWARD_SENSOR_CIR = sqrt(pow(FORWORD_OFFSET_X, 2)+pow(FORWORD_OFFSET_Y, 2))*2*M_PI; // 
+
+// const double forward = forward.value * ODOM_DEG_TO_INCHES  // How many inches we have traveled
+// const double drift   = ((rotate.value * ODOM_DEG_TO_INCHES) / ODOM_ROTATION_SENSOR_CIR) * 360 // the exact same as rotate later. degree's drifted
+// e.g. if we have moved 5 inches, but in that time our heading changed from 0 to 0.2 that means we have probally drited 
+
+
+/*
+void example(double target) {
+    double x = 0, y = 0;
+    double previous_forward = 0;
+    double slow = 1;
+    while(1) {
+        const double forward = 0; // to be replaced with inches value of forward sensor
+        const double drift   = 0; // to be replaced with degree's turned from horisontal sensor
+
+        const double forward_diff = forward - previous_forward;
+
+        const double drift_rad = drift * M_PI / 180.0;
+
+        x += forward_diff*sin(drift_rad);
+        y += forward_diff*cos(drift_rad);
+
+        const double remaining_x = 0 - x;
+        const double remaining_y = target - y;
+
+        const double remaining_distance = sqrt(
+            remaining_x * remaining_x +
+            remaining_y * remaining_y
+        );
+
+        const double target_heading = atan2(remaining_x, remaining_y);
+
+        const double heading_error = target_heading - drift;
+
+        // something something calculate driving power with remaining x and kp_drive
+
+        // left motor voltage  += kp_heading * heading_error * slow
+        // right motor voltage -= kp_heading * heading_error * slow
+
+        // set motors
+
+        previous_forward += forward_diff;
+        
+        // if( remaining distance low)  // slowing code
+            // slow down moters
+
+        // if(remaining distance is within margin of error) // stoping code
+        //    break;
+    }
+
+    //break motors
+}
+*/
+
+
+// ROTATION:
+// OF NOTE: our yaw sensor is alligned to the x axis, so we do not need an offset for that
+constexpr double ODOM_ROTATION_SENSOR_CIR = (ROTATION_OFFSET_Y*2)*M_PI; // In inches, CERC of the robot from the rotation odom sensor
+
+// const double rotation = ((rotate.value * ODOM_DEG_TO_INCHES) / ODOM_ROTATION_SENSOR_CIR) * 360 // Report in degree's how much the robot has rotated
+// If we moved in a perfect circle, drift and forward would be the same
+// const double drift    = (((forward.value * ODOM_DEG_TO_INCHES) / ODOM_FORWARD_SENSOR_CIR) * 360) - rotation // inches we have drifted
 
 // Stops all motors on both sides of the drivetrain immediately
 void brakeDrive() { 
