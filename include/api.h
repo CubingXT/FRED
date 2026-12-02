@@ -16,6 +16,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+ // IWYU pragma: begin_exports
+
 #ifndef _PROS_API_H_
 #define _PROS_API_H_
 
@@ -76,5 +78,7 @@
 #include "pros/screen.hpp"
 #include "pros/vision.hpp"
 #endif
+
+// IWYU pragma: end_exports
 
 #endif  // _PROS_API_H_
