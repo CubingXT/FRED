@@ -5,29 +5,39 @@
 
 namespace fredlibx {
     /**
-     * drive x inches
-     * @param target_inches the amount of inches to move forward. Negitive numbers will move backwords
-     * @param max_speed the maximum speed in percentage
-     * @param timeout_ms the timeout for how long. setting to -1 is eq to 0 not inf
+     * Odometry global task
      */
-
-    void drive_straight(double target_inches, int max_speed = 25, u_int32_t timeout_ms = 3000);
+    void odometry();
 
     /**
-     * Turn x deg in any direction
-     * @param target_degrees Target angle relitive to current
-     * @param max_speed the maximum speed in percentage
-     * @param timeout_ms the timeout for how long. setting to -1 is eq to 0 not inf
+     * Converts centidegrees to inches
+     * @param centidegrees the number of centidegrees outputted by odom
      */
-
-    void turn_to_angle(double target_degrees, int max_speed = 50, u_int32_t timeout_ms = 2000);
+    double ticksToInches(int32_t centidegrees);
 
     /**
-     * Move arm up or down
-     * @param speed The speed at which the arm moves
-     * @param time How long the arm moves
+     * Drives the robot x inches and then waits y msec
+     * @param targetInches how many inches forward the robot drives
+     * @param maxSpeed how fast fred scoots his ahh
+     * @param timeout how long robot waits
      */
+    void driveForward(double targetInches, double maxSpeed, u_int32_t timeout);
 
+    /**
+     * turns robot x degrees and waits y msec
+     * @param targetDeg how many degrees fred turns
+     * @param maxSpeed at the speed of fred
+     * @param timeout how long waits
+     */
+    void turnToHeading(double targetDeg, double maxSpeed, u_int32_t timeout);
+
+    /**
+     * Moves the robot's arm motors for a fixed duration, compensating for 
+     * mechanical differences when lifting upward.
+     * 
+     * @param speed Motor power (-127 to 127). Positive moves up, negative moves down.
+     * @param time  Duration to run the motors in milliseconds.
+     */
     void moveArm(int speed, int time);
 }
 

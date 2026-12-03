@@ -1,7 +1,7 @@
 #ifndef FRED_HPP
 #define FRED_HPP
 
-#include "devices.h"
+#include "devices.hpp"
 
 /**
  * @namespace fred

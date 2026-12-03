@@ -40,7 +40,7 @@
 
 #include "ctrlr.hpp"
 #include "fred.hpp"
-#include "devices.h"
+#include "devices.hpp"
 #include "fredlibx.h"
 
 // IWYU pragma: end_exports

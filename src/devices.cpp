@@ -2,7 +2,9 @@
 
 pros::v5::Controller master(pros::E_CONTROLLER_MASTER);
 
-pros::v5::Imu inertialSensor(10);
+pros::v5::Imu odom::inertialSensor(10);
+pros::v5::Rotation odom::vertRot(19);
+pros::v5::Rotation odom::horizRot(20);
 
 pros::adi::DigitalOut claw('A');
 
