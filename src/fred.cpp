@@ -31,10 +31,6 @@ void gearUp() {
     ctrlr::print(0, 0, "gear: " + std::to_string(gear + 1));
 }
 
-void openClaw() { claw.set_value(true); }
-
-void closeClaw() { claw.set_value(false); }
-
 // Moves wheels on robot based off of controller joysstick positions
 void fred::updateDrive() {
     if(ctrlr::pressed(ctrlr::DOWN)) gearDown();
@@ -45,8 +41,8 @@ void fred::updateDrive() {
 
 // Opens or closes claw
 void fred::updateClaw() {
-    if(ctrlr::pressed(ctrlr::L2)) closeClaw();
-    if(ctrlr::pressed(ctrlr::R2)) openClaw();
+    if(ctrlr::pressed(ctrlr::L2)) fred::closeClaw();
+    if(ctrlr::pressed(ctrlr::R2)) fred::openClaw();
 }
 
 // Controls arm
