@@ -1,4 +1,4 @@
-#include "main.h" // IWYU pragma: keep
+#include "main.h"
 
 pros::v5::Controller master(pros::E_CONTROLLER_MASTER);
 

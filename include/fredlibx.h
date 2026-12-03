@@ -1,5 +1,6 @@
 #ifndef FREDLIBX_H
 #define FREDLIBX_H
+
 #include <sys/types.h>
 
 namespace fredlibx {

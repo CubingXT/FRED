@@ -1,7 +1,7 @@
 #ifndef DEVICES_H
 #define DEVICES_H
 
-#include "api.h" // IWYU pragma: keep
+#include "api.h"
 
 // Stops motors and holds their current position
 constexpr pros::v5::MotorBrake HOLD = pros::v5::MotorBrake::hold;

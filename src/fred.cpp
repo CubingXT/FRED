@@ -1,4 +1,4 @@
-#include "main.h" // IWYU pragma: keep
+#include "main.h"
 
 // Magic number for left motor
 static constexpr double LEFT_MOTOR_NERF = 0.9;

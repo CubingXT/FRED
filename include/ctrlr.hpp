@@ -1,6 +1,6 @@
 #ifndef CTRLR_HPP
 #define CTRLR_HPP
-#include "api.h" // IWYU pragma: keep
+#include "api.h"
 
 /**
  * @namespace ctrlr
