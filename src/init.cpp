@@ -1,4 +1,4 @@
-#include "main.h" 
+#include "main.h"
 
 static constexpr bool BLOCKING = true;
 
@@ -11,17 +11,4 @@ void initialize() {
 	armLeft.set_brake_mode(HOLD);
 	armRight.set_brake_mode(HOLD);
 	inertialSensor.reset(BLOCKING);
-}
-
-void disabled() {}
-void competition_initialize() {}
-
-// User control
-void opcontrol() {
-	while (true) {
-		fred::updateDrive();
-		fred::updateClaw();
-		fred::updateArm();
-		pros::delay(20);
-	}
 }

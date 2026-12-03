@@ -34,12 +34,22 @@
  */
 #define PROS_USE_LITERALS
 
+#ifdef __cplusplus
+
 // IWYU pragma: begin_exports
-#include "api.h"
-#include "devices.h"
+
 #include "ctrlr.hpp"
 #include "fred.hpp"
+#include "devices.h"
 #include "fredlibx.h"
+
+// IWYU pragma: end_exports
+
+#endif
+
+// IWYU pragma: begin_exports
+
+#include "api.h"
 
 #include <sys/types.h>
 
