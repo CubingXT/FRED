@@ -52,7 +52,7 @@ void fred::updateArm() {
         arm::right.move(-127 * RIGHT_ARM_LOWER_NERF);
     } else if (ctrlr::pressing(ctrlr::R1)) {
         arm::left.move(72);
-        arm::right.move(floor(72));
+        arm::right.move(72);
     } else {
         arm::left.brake();
         arm::right.brake();
