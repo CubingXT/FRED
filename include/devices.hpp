@@ -19,7 +19,7 @@ extern pros::v5::MotorGroup rightDrive;
 
 namespace odom {
     extern pros::v5::Imu inertialSensor;
-    extern pros::v5::Rotation vertRot;
+    extern pros::v5::Rotation vertSens;
     extern pros::v5::Rotation horizRot;
 }
 

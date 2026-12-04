@@ -14,14 +14,14 @@ double wrap_deg(double deg) {
 }
 
 void fredlibx::driveForward(double targetInches, double maxSpeed = 50.8, u_int32_t timeout = 2500) {
-    double startPos = fredlibx::ticksToInches(odom::vertRot.get_position());
+    double startPos = fredlibx::ticksToInches(odom::vertSens.get_position());
     double targetHeading = odom::inertialSensor.get_rotation(); // lock onto starting angle
     
     double prevError = 0.0;
     int elapsed = 0;
 
     while (elapsed < timeout) {
-        double currentDist = fredlibx::ticksToInches(odom::vertRot.get_position()) - startPos;
+        double currentDist = fredlibx::ticksToInches(odom::vertSens.get_position()) - startPos;
         double error = targetInches - currentDist;
 
         // Exit when within 0.3 inches

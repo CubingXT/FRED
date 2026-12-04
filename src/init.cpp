@@ -15,7 +15,7 @@ void initialize() {
 
 	odom::inertialSensor.reset(BLOCKING);
     odom::horizRot.reset_position();
-    odom::vertRot.reset_position();
+    odom::vertSens.reset_position();
 
-    fredlibx::odometry();
+    pros::rtos::Task odom_task(fredlibx::odometry);
 }
