@@ -19,6 +19,9 @@ temp.errors
 .d/
 firmware/
 
+# clangd
+.clangd
+
 # MacOS bullcrap
 .DS_Store
 DS_Store

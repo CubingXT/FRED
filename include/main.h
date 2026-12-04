@@ -34,11 +34,29 @@
  */
 #define PROS_USE_LITERALS
 
-#include "api.h" // IWYU pragma: keep
-#include "devices.h" // IWYU pragma: keep
-#include "ctrlr.hpp" // IWYU pragma: keep
-#include "fred.hpp" // IWYU pragma: keep
-#include "fredlibx.h" // IWYU pragma: keep
+#ifdef __cplusplus
+
+// IWYU pragma: begin_exports
+
+#include "ctrlr.hpp"
+#include "fred.hpp"
+#include "devices.hpp"
+
+#include "fredlibx/fredlibx.h"
+#include "fredlibx/fredlibx_tuning.hpp"
+
+// IWYU pragma: end_exports
+
+#endif
+
+// IWYU pragma: begin_exports
+
+#include "api.h"
+
+#include <sys/types.h>
+
+// IWYU pragma: end_exports
+
 /**
  * You should add more #includes here
  */
@@ -74,9 +92,13 @@ void opcontrol(void);
 #endif
 
 #ifdef __cplusplus
-#include <array> // IWYU pragma: keep
-#include <string> // IWYU pragma: keep
-#include <cmath> // IWYU pragma: keep
+
+// IWYU pragma: begin_exports
+#include <array>
+#include <string>
+#include <cmath>
+// IWYU pragma: end_exports
+
 #endif
 
 #endif  // _PROS_MAIN_H_

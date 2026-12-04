@@ -1,70 +1,60 @@
-#include "main.h" // IWYU pragma: keep
+#include "main.h"
 
-// Magic number for left motor
-constexpr double LEFT_MOTOR_NERF = 0.9;
+// // Magic number for left motor
+// static constexpr double LEFT_MOTOR_NERF = 0.9;
 
-// Magic number for arm lowering
-constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
+// Magic number for right arm lowering
+static constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
 
-// Array of values for the gearshift
-constexpr std::array<double, 4> GEAR_MULTIPLES = {
+static constexpr std::array<double, 4> GEAR_MULTIPLES = {
     3.0,
     2.0,
     1.5,
     1.0
 };
 
-int gearLevel = 0;
-double gear = GEAR_MULTIPLES[gearLevel];
+int gear = 0;
 
 // Decreases the gear
-void fred::gearDown() {
-    gearLevel--;
-    if (gearLevel <= 0) gearLevel = 0;
-    gear = GEAR_MULTIPLES[gearLevel];
-
+void gearDown() {
+    gear--;
+    if (gear <= 0) gear = 0;
     // Displays current gear to the user
-    ctrlr::print(0, 0, "gear: " + std::to_string(gearLevel + 1));
+    ctrlr::print(0, 0, "gear: " + std::to_string(gear + 1));
 }
 
 // Increases the gear
-void fred::gearUp() {
-    gearLevel++;
-    if (gearLevel >= 4) gearLevel = 3;
-    gear = GEAR_MULTIPLES[gearLevel];
-
+void gearUp() {
+    gear++;
+    if (gear >= 4) gear = 3;
     // Displays current gear to the user
-    ctrlr::print(0, 0, "gear: " + std::to_string(gearLevel + 1));
+    ctrlr::print(0, 0, "gear: " + std::to_string(gear + 1));
 }
 
 // Moves wheels on robot based off of controller joysstick positions
 void fred::updateDrive() {
-    leftDrive.move(ctrlr::getStick(ctrlr::LS_Y) * LEFT_MOTOR_NERF / gear );
-    rightDrive.move(ctrlr::getStick(ctrlr::RS_Y) / gear);
+    if(ctrlr::pressed(ctrlr::DOWN)) gearDown();
+    if(ctrlr::pressed(ctrlr::UP)) gearUp();
+    drivetrain::left.move(ctrlr::getStick(ctrlr::LS_Y) /** LEFT_MOTOR_NERF*/ / GEAR_MULTIPLES[gear]);
+    drivetrain::right.move(ctrlr::getStick(ctrlr::RS_Y) / GEAR_MULTIPLES[gear]);
 }
 
 // Opens or closes claw
 void fred::updateClaw() {
-    ctrlr::pressed(ctrlr::L2, fred::closeClaw);
-    ctrlr::pressed(ctrlr::R2, fred::openClaw);
+    if(ctrlr::pressed(ctrlr::L2)) fred::closeClaw();
+    if(ctrlr::pressed(ctrlr::R2)) fred::openClaw();
 }
 
 // Controls arm
 void fred::updateArm() {
     if (ctrlr::pressing(ctrlr::L1)) {
-        armLeft.move(-127);
-        armRight.move(-127);
+        arm::left.move(-127);
+        arm::right.move(-127 * RIGHT_ARM_LOWER_NERF);
     } else if (ctrlr::pressing(ctrlr::R1)) {
-        armLeft.move(72);
-        armRight.move(floor(72 * RIGHT_ARM_LOWER_NERF));
+        arm::left.move(72);
+        arm::right.move(72);
     } else {
-        armLeft.brake();
-        armRight.brake();
+        arm::left.brake();
+        arm::right.brake();
     }
-}
-
-// Changes gear up or down
-void fred::updateGear() {
-    ctrlr::pressed(ctrlr::DOWN, fred::gearDown);
-    ctrlr::pressed(ctrlr::UP, fred::gearUp);
 }
