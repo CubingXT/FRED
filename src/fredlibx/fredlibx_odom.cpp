@@ -1,7 +1,7 @@
 #include "main.h"
 
 constexpr double WHEEL_DIAMETER = 2.75;
-constexpr double WHEEL_CIRCUMFERENCE = WHEEL_DIAMETER * M_PI;
+const double WHEEL_CIRCUMFERENCE = WHEEL_DIAMETER * M_PI;
 
 double globalX = 0.0;
 double globalY = 0.0;
