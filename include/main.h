@@ -41,7 +41,9 @@
 #include "ctrlr.hpp"
 #include "fred.hpp"
 #include "devices.hpp"
-#include "fredlibx.h"
+
+#include "fredlibx/fredlibx.h"
+#include "fredlibx/fredlibx_tuning.hpp"
 
 // IWYU pragma: end_exports
 

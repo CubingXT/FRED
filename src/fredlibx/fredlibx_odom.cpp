@@ -2,8 +2,6 @@
 
 constexpr double WHEEL_DIAMETER = 2.75;
 constexpr double WHEEL_CIRCUMFERENCE = WHEEL_DIAMETER * M_PI;
-constexpr double VERT_OFFSET = 0; // TUNE PLS IN CLASS
-constexpr double HORIZ_OFFSET = 0; // ME TOOO
 
 double globalX = 0.0;
 double globalY = 0.0;
@@ -37,8 +35,8 @@ void fredlibx::odometry() {
             localY = deltaVert;
         } else {
             double sinHalf = 2.0 * std::sin(deltaTheta / 2.0);
-            localX = sinHalf * ((deltaHoriz / deltaTheta) + HORIZ_OFFSET);
-            localY = sinHalf * ((deltaVert / deltaTheta) + VERT_OFFSET);
+            localX = sinHalf * ((deltaHoriz / deltaTheta) + tuning::HORIZ_OFFSET);
+            localY = sinHalf * ((deltaVert / deltaTheta) + tuning::VERT_OFFSET);
         }
 
         double meanTheta = prevTheta - (deltaTheta / 2.0);
