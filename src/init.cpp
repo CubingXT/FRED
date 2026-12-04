@@ -1,7 +1,5 @@
 #include "main.h"
 
-static constexpr bool BLOCKING = true;
-
 // Reset robot
 void initialize() {
 	ctrlr::clear();
@@ -13,7 +11,7 @@ void initialize() {
 	arm::left.set_brake_mode(HOLD);
 	arm::right.set_brake_mode(HOLD);
 
-	odom::inertialSensor.reset(BLOCKING);
+	odom::inertialSensor.reset(true);
     odom::horizRot.reset_position();
     odom::vertSens.reset_position();
 
