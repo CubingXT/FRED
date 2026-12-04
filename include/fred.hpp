@@ -3,11 +3,6 @@
 
 #include "devices.hpp"
 
-/**
- * @namespace fred
- * @brief Holds all functions and constant expressions that operate directly on the bot
- */
-
 namespace fred {
     void updateDrive();
     void updateClaw();

@@ -6,6 +6,11 @@ double wrap_deg(double deg) {
     return deg;
 }
 
+void brakeDrive() {
+    drivetrain::left.brake();
+    drivetrain::right.brake();
+}
+
 void fredlibx::driveForward(double targetInches, double maxSpeed = 50.8, u_int32_t timeout = 2500) {
     double startPos = fredlibx::ticksToInches(odom::vertSens.get_position());
     double targetHeading = odom::inertialSensor.get_rotation(); // lock onto starting angle
@@ -36,9 +41,7 @@ void fredlibx::driveForward(double targetInches, double maxSpeed = 50.8, u_int32
         elapsed += 10;
         pros::delay(10);
     }
-
-    drivetrain::left.move(0);
-    drivetrain::right.move(0);
+    brakeDrive();
 }
 
 void fredlibx::turnToHeading(double targetDeg, double maxSpeed = 50.8, u_int32_t timeout = 1500) {
@@ -62,7 +65,5 @@ void fredlibx::turnToHeading(double targetDeg, double maxSpeed = 50.8, u_int32_t
         elapsed += 10;
         pros::delay(10);
     }
-
-    drivetrain::left.move(0);
-    drivetrain::right.move(0);
+    brakeDrive();
 }
