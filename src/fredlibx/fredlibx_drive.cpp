@@ -36,16 +36,16 @@ void fredlibx::driveForward(double targetInches, double maxSpeed = 50.8, u_int32
         double turnCorrection = heading_error * HEADING_HOLD_KP;
 
         // inertial rotation is clockwise positive positive error means turn right
-        leftDrive.move(speed + turnCorrection);
-        rightDrive.move(speed - turnCorrection);
+        drivetrain::left.move(speed + turnCorrection);
+        drivetrain::right.move(speed - turnCorrection);
 
         prevError = error;
         elapsed += 10;
         pros::delay(10);
     }
 
-    leftDrive.move(0);
-    rightDrive.move(0);
+    drivetrain::left.move(0);
+    drivetrain::right.move(0);
 }
 
 void fredlibx::turnToHeading(double targetDeg, double maxSpeed = 50.8, u_int32_t timeout = 1500) {
@@ -62,14 +62,14 @@ void fredlibx::turnToHeading(double targetDeg, double maxSpeed = 50.8, u_int32_t
         double turnSpeed = (error * TURN_KP) + ((error - prevError) * TURN_KD);
         turnSpeed = std::clamp(turnSpeed, -maxSpeed, maxSpeed);
 
-        leftDrive.move(turnSpeed);
-        rightDrive.move(-turnSpeed);
+        drivetrain::left.move(turnSpeed);
+        drivetrain::right.move(-turnSpeed);
 
         prevError = error;
         elapsed += 10;
         pros::delay(10);
     }
 
-    leftDrive.move(0);
-    rightDrive.move(0);
+    drivetrain::left.move(0);
+    drivetrain::right.move(0);
 }

@@ -35,8 +35,8 @@ void gearUp() {
 void fred::updateDrive() {
     if(ctrlr::pressed(ctrlr::DOWN)) gearDown();
     if(ctrlr::pressed(ctrlr::UP)) gearUp();
-    leftDrive.move(ctrlr::getStick(ctrlr::LS_Y) /** LEFT_MOTOR_NERF*/ / GEAR_MULTIPLES[gear]);
-    rightDrive.move(ctrlr::getStick(ctrlr::RS_Y) / GEAR_MULTIPLES[gear]);
+    drivetrain::left.move(ctrlr::getStick(ctrlr::LS_Y) /** LEFT_MOTOR_NERF*/ / GEAR_MULTIPLES[gear]);
+    drivetrain::right.move(ctrlr::getStick(ctrlr::RS_Y) / GEAR_MULTIPLES[gear]);
 }
 
 // Opens or closes claw
@@ -48,13 +48,13 @@ void fred::updateClaw() {
 // Controls arm
 void fred::updateArm() {
     if (ctrlr::pressing(ctrlr::L1)) {
-        armLeft.move(-127);
-        armRight.move(-127 * RIGHT_ARM_LOWER_NERF);
+        arm::left.move(-127);
+        arm::right.move(-127 * RIGHT_ARM_LOWER_NERF);
     } else if (ctrlr::pressing(ctrlr::R1)) {
-        armLeft.move(72);
-        armRight.move(floor(72));
+        arm::left.move(72);
+        arm::right.move(floor(72));
     } else {
-        armLeft.brake();
-        armRight.brake();
+        arm::left.brake();
+        arm::right.brake();
     }
 }
