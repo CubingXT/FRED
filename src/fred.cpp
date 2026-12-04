@@ -3,8 +3,8 @@
 // // Magic number for left motor
 // static constexpr double LEFT_MOTOR_NERF = 0.9;
 
-// // Magic number for right arm lowering
-// static constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
+// Magic number for right arm lowering
+static constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
 
 static constexpr std::array<double, 4> GEAR_MULTIPLES = {
     3.0,
@@ -49,7 +49,7 @@ void fred::updateClaw() {
 void fred::updateArm() {
     if (ctrlr::pressing(ctrlr::L1)) {
         armLeft.move(-127);
-        armRight.move(-127 /* RIGHT_ARM_LOWER_NERF*/);
+        armRight.move(-127 * RIGHT_ARM_LOWER_NERF);
     } else if (ctrlr::pressing(ctrlr::R1)) {
         armLeft.move(72);
         armRight.move(floor(72));
