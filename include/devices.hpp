@@ -1,5 +1,5 @@
-#ifndef DEVICES_H
-#define DEVICES_H
+#ifndef DEVICES_HPP
+#define DEVICES_HPP
 
 #include "api.h"
 
