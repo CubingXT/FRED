@@ -39,23 +39,10 @@ void fredlibx::odometry() {
             localY = sinHalf * ((deltaVert / deltaTheta) + tuning::VERT_OFFSET);
         }
 
-        double meanTheta = prevTheta - (deltaTheta / 2.0);
+        double meanTheta = currentTheta - (deltaTheta / 2.0);
         
         // 2d rotation matrix
         globalX += localY * std::cos(meanTheta) + localX * std::sin(meanTheta);
-        // i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hatedshfa;jewbjahklsljdk;fmy life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my lifeafu;hwjsdlb nfhlfhawliufe;waiajksdklfhewhiauf;o'aate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i sdfsjah;awejf.jhwja;hfkweajfaw life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hate my life i hate my lifasfnjan.ejfjwekafjwani hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i safiw;n fasndjkkfjwelyfa;wje my life i hate my life 
-        // i hate my life i hate my life i hatsafjajfn.jawnsknlife i hate my life i hateaf iajfwe;hv alhfkagwgfkhsjhakgh hafglweyhfkjsad,fe i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hate my life idsfnaj;jef;jwafjwklnfkhaswf my life i hate my asfhiwae;filfkjihewhijidewa;i hate my life i hate my life i hate my life 
-        // i hate my life i hate sdna;fjweajk;jfsle my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
-        // i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life i hate my life 
         globalY += localY * std::sin(meanTheta) - localX * std::cos(meanTheta);
         globalTheta = currentTheta;
 
