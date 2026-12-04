@@ -19,10 +19,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install ARM GCC Toolchain
+      - name: Install ARM GCC Toolchain and PROS CLI
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
+          pip install pros-cli "sentry-sdk<2.0.0"
 
       - name: Install PROS CLI
         run: |
@@ -30,7 +31,7 @@ jobs:
 
       - name: Build PROS project
         run: |
-          pros make all
+          pros make
 
       - name: Upload Hot and Cold Binaries
         uses: actions/upload-artifact@v6
