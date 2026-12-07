@@ -2,8 +2,8 @@
 #define FREDLIBX_TUNING_HPP
 
 namespace tuning {
-    constexpr double VERT_OFFSET = 0; // TUNE PLS IN CLASS
-    constexpr double HORIZ_OFFSET = 0; // ME TOOO
+    constexpr double VERT_OFFSET = 5;
+    constexpr double HORIZ_OFFSET = 5;
     
     constexpr double DRIVE_KP = 8.0;
     constexpr double DRIVE_KD = 20.0;
