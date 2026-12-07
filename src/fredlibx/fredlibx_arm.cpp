@@ -5,10 +5,7 @@ void fredlibx::moveArm(int speed, int time) {
     
     // If speed is positive (lifting), scale right motor to 70% to keep arm level;
     // otherwise (lowering), run both motors at full requested speed.
-    if (std::abs(speed) == speed)
-        arm::right.move(speed * 0.7);
-    else   
-        arm::right.move(speed);
+    arm::right.move(speed * 0.7) ? std::abs(speed) == speed : arm::right.move(speed);
 
     pros::delay(time);
 

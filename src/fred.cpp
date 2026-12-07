@@ -31,7 +31,7 @@ void gearUp() {
     ctrlr::print(0, 0, "gear: " + std::to_string(gear + 1));
 }
 
-// Moves wheels on robot based off of controller joysstick positions
+// Moves wheels on robot based off of controller joystick positions
 void fred::updateDrive() {
     if(ctrlr::pressed(ctrlr::DOWN)) gearDown();
     if(ctrlr::pressed(ctrlr::UP)) gearUp();
@@ -49,10 +49,10 @@ void fred::updateClaw() {
 void fred::updateArm() {
     if (ctrlr::pressing(ctrlr::L1)) {
         arm::left.move(-127);
-        arm::right.move(-127 * RIGHT_ARM_LOWER_NERF);
+        arm::right.move(-127);
     } else if (ctrlr::pressing(ctrlr::R1)) {
         arm::left.move(72);
-        arm::right.move(72);
+        arm::right.move(72 * RIGHT_ARM_LOWER_NERF);
     } else {
         arm::left.brake();
         arm::right.brake();
