@@ -42,7 +42,7 @@
 #include "fred.hpp"
 #include "devices.hpp"
 
-#include "fredlibx/fredlibx.h"
+#include "fredlibx/fredlibx.hpp"
 #include "fredlibx/fredlibx_tuning.hpp"
 
 // IWYU pragma: end_exports
