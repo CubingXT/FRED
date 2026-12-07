@@ -31,7 +31,7 @@ void gearUp() {
     ctrlr::print(0, 0, "gear: " + std::to_string(gear + 1));
 }
 
-// Moves wheels on robot based off of controller joysstick positions
+// Moves wheels on robot based off of controller joystick positions
 void fred::updateDrive() {
     if(ctrlr::pressed(ctrlr::DOWN)) gearDown();
     if(ctrlr::pressed(ctrlr::UP)) gearUp();
