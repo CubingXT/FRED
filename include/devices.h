@@ -2,6 +2,7 @@
 #define DEVICES_H
 
 #include "api.h" // IWYU pragma: keep
+#include "pros/rotation.hpp"
 
 // Stops motors and holds their current position
 constexpr pros::v5::MotorBrake HOLD = pros::v5::MotorBrake::hold;
@@ -16,5 +17,7 @@ extern pros::v5::Motor armLeft;
 extern pros::v5::Motor armRight;
 extern pros::v5::MotorGroup leftDrive;
 extern pros::v5::MotorGroup rightDrive;
+extern pros::v5::Rotation rotationSensor;
+extern pros::v5::Rotation forwardSensor;
 
 #endif

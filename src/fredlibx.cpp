@@ -1,72 +1,21 @@
+#include "devices.h"
 #include "main.h" // IWYU pragma: keep
+#include "pros/motors.h"
 #include <cmath>
+#include <algorithm>
 
 constexpr double ODOM_WHEEL_DIAM = 2.75;
 
 constexpr double ROTATION_OFFSET_Y = 5.5; // inches the rotational wheel is from the center
 
-constexpr double FORWORD_OFFSET_X = 4;    // inches the f/b wheel is from the x_center
-constexpr double FORWORD_OFFSET_Y = 5;    // inches the f/b wheel is from the y_center
+constexpr double FORWORD_OFFSET_X = 5;    // inches the f/b wheel is from the x_center
 
 // BOTH
-constexpr double ODOM_DEG_TO_INCHES = 360 / (M_PI*ODOM_WHEEL_DIAM); // how many deg is one inch
-
-// F/B:
-const double ODOM_FORWARD_SENSOR_CIR = sqrt(pow(FORWORD_OFFSET_X, 2)+pow(FORWORD_OFFSET_Y, 2))*2*M_PI; // 
+constexpr double ODOM_DEG_TO_INCHES = (M_PI*ODOM_WHEEL_DIAM) / 360; // how many deg is one inch
 
 // const double forward = forward.value * ODOM_DEG_TO_INCHES  // How many inches we have traveled
 // const double drift   = ((rotate.value * ODOM_DEG_TO_INCHES) / ODOM_ROTATION_SENSOR_CIR) * 360 // the exact same as rotate later. degree's drifted
 // e.g. if we have moved 5 inches, but in that time our heading changed from 0 to 0.2 that means we have probally drited 
-
-
-/*
-void example(double target) {
-    double x = 0, y = 0;
-    double previous_forward = 0;
-    double slow = 1;
-    while(1) {
-        const double forward = 0; // to be replaced with inches value of forward sensor
-        const double drift   = 0; // to be replaced with degree's turned from horisontal sensor
-
-        const double forward_diff = forward - previous_forward;
-
-        const double drift_rad = drift * M_PI / 180.0;
-
-        x += forward_diff*sin(drift_rad);
-        y += forward_diff*cos(drift_rad);
-
-        const double remaining_x = 0 - x;
-        const double remaining_y = target - y;
-
-        const double remaining_distance = sqrt(
-            remaining_x * remaining_x +
-            remaining_y * remaining_y
-        );
-
-        const double target_heading = atan2(remaining_x, remaining_y);
-
-        const double heading_error = target_heading - drift;
-
-        // something something calculate driving power with remaining x and kp_drive
-
-        // left motor voltage  += kp_heading * heading_error * slow
-        // right motor voltage -= kp_heading * heading_error * slow
-
-        // set motors
-
-        previous_forward += forward_diff;
-        
-        // if( remaining distance low)  // slowing code
-            // slow down moters
-
-        // if(remaining distance is within margin of error) // stoping code
-        //    break;
-    }
-
-    //break motors
-}
-*/
-
 
 // ROTATION:
 // OF NOTE: our yaw sensor is alligned to the x axis, so we do not need an offset for that
@@ -75,6 +24,80 @@ constexpr double ODOM_ROTATION_SENSOR_CIR = (ROTATION_OFFSET_Y*2)*M_PI; // In in
 // const double rotation = ((rotate.value * ODOM_DEG_TO_INCHES) / ODOM_ROTATION_SENSOR_CIR) * 360 // Report in degree's how much the robot has rotated
 // If we moved in a perfect circle, drift and forward would be the same
 // const double drift    = (((forward.value * ODOM_DEG_TO_INCHES) / ODOM_FORWARD_SENSOR_CIR) * 360) - rotation // inches we have drifted
+
+void fredlibx::forward(double target, double max_speed, u_int32_t timeout_ms) {
+    constexpr double kP_drive = 0.5;   // Controls forward/backward speed based on remaining distance
+    constexpr double kP_heading = 2.0; // Controls steering correction based on angle drift
+    double in_x = 0, in_y = 0;
+    double in_forwardPrev = 0;
+    double deg_driftPrev = 0;
+
+    forwardSensor.reset_position();
+    rotationSensor.reset_position();
+
+    const u_int32_t tiemstamp = pros::millis();
+    while(pros::millis() - tiemstamp < timeout_ms) {
+        u_int32_t startTime = pros::millis();
+
+        // drift is in degree's how much has it shifted to the left/right.
+        const double deg_drift = ((static_cast<double>(rotationSensor.get_position()) / 100 * ODOM_DEG_TO_INCHES) / ODOM_ROTATION_SENSOR_CIR) * 360; 
+        const double rad_drift = deg_drift * M_PI / 180.0;
+        const double rad_deltaDrift = rad_drift - (deg_driftPrev * M_PI / 180);
+        // forward is how many inches has the rotational sensor traveled
+        const double in_sensorForward = static_cast<double>(forwardSensor.get_position()) / 100 * ODOM_DEG_TO_INCHES; 
+
+        const double in_deltaForward = (in_sensorForward - in_forwardPrev) + FORWORD_OFFSET_X * rad_deltaDrift;
+
+        in_forwardPrev = in_sensorForward;
+        deg_driftPrev = deg_drift;
+
+        // sin/cos/atan2 only speeks rad
+        in_x += in_deltaForward*sin(rad_drift);
+        in_y += in_deltaForward*cos(rad_drift);
+
+        const double in_x_remaining = 0 - in_x;
+        const double in_y_remaining = target - in_y;
+
+        const double in_remainingDistance = sqrt(
+            in_x_remaining * in_x_remaining +
+            in_y_remaining * in_y_remaining
+        );
+
+        const double deg_targetHeading = atan2(in_x_remaining, in_y_remaining) * (180 / M_PI);
+
+        const double deg_headingError = std::remainder(deg_targetHeading - deg_drift, 360.0);
+
+        const double deg_driveError = in_remainingDistance / ODOM_DEG_TO_INCHES;
+
+        double forward_power = deg_driveError * kP_drive;
+        if (forward_power > max_speed) forward_power = max_speed;
+        if (forward_power < -max_speed) forward_power = -max_speed;
+
+        const double turn_correction = kP_heading * deg_headingError;
+
+        double leftPower = forward_power + turn_correction;
+        double rightPower = forward_power - turn_correction;
+
+        leftPower = std::max(-max_speed, std::min(max_speed, leftPower));
+        rightPower = std::max(-max_speed, std::min(max_speed, rightPower));
+
+        leftDrive.move(leftPower);
+        rightDrive.move(rightPower);
+
+        if(in_remainingDistance <= 0.1)
+            break;
+        
+        u_int32_t timeToComplete = pros::millis() - startTime;
+        if(timeToComplete < 0)
+            pros::delay(1);
+        else
+            pros::delay(20);
+    }
+    leftDrive.set_brake_mode(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+    rightDrive.set_brake_mode(pros::motor_brake_mode_e::E_MOTOR_BRAKE_BRAKE);
+    leftDrive.brake();
+    rightDrive.brake();
+}
 
 // Stops all motors on both sides of the drivetrain immediately
 void brakeDrive() { 
@@ -128,7 +151,7 @@ void fredlibx::drive_straight(double target_inches, int max_speed, u_int32_t tim
         leftDrive.move(forward_power + turn_correction);
         rightDrive.move(forward_power - turn_correction);
 
-        pros::delay(20); // Standard 20ms loop delay to save CPU resources
+        pros::delay(20); 
     }
     brakeDrive();
 }

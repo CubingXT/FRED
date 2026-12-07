@@ -28,6 +28,8 @@ namespace fredlibx {
      */
 
     void moveArm(int speed, int time);
+
+    void forward(double target, double max_speed, u_int32_t timeout_ms) ;
 }
 
 #endif
