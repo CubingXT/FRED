@@ -3,10 +3,6 @@
 
 #include "api.h"
 
-/**
- * @namespace ctrlr
- * @brief A namespace containing all controls and helper functions for the controller for easy readability.
-*/
 namespace ctrlr {
     // Joysticks
 

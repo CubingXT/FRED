@@ -1,5 +1,8 @@
 #include "main.h"
 
+void disabled() {}
+void competition_initialize() {}
+
 // Reset robot
 void initialize() {
 	ctrlr::clear();
