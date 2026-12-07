@@ -25,19 +25,26 @@ jobs:
           sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
           pip install pros-cli "sentry-sdk<2.0.0"
 
+      - name: Download Pros Kernal 4.2.3
+        run: |
+          wget https://github.com/purduesigbots/pros/releases/download/4.2.3/kernel@4.2.3.zip
+          unzip kernel@4.2.3.zip "firmware/*" -d ./firmware
+
       - name: Install PROS CLI
         run: |
           pip install pros-cli
 
       - name: Build PROS project
         run: |
-          pros make
+          USE_PACKAGE=0 pros make USE_PACKAGE=0
+          USE_PACKAGE=1 pros make USE_PACKAGE=1
 
-      - name: Upload Hot and Cold Binaries
+      - name: Upload binaries
         uses: actions/upload-artifact@v6
         with:
-          name: pros-hot-cold-binaries
+          name: pros-binaries
           path: |
             bin/hot.package.bin
             bin/cold.package.bin
+            bin/monolith.bin
           if-no-files-found: error
