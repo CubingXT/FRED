@@ -49,10 +49,10 @@ void fred::updateClaw() {
 void fred::updateArm() {
     if (ctrlr::pressing(ctrlr::L1)) {
         arm::left.move(-127);
-        arm::right.move(-127 * RIGHT_ARM_LOWER_NERF);
+        arm::right.move(-127);
     } else if (ctrlr::pressing(ctrlr::R1)) {
         arm::left.move(72);
-        arm::right.move(72);
+        arm::right.move(72 * RIGHT_ARM_LOWER_NERF);
     } else {
         arm::left.brake();
         arm::right.brake();
