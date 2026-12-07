@@ -37,7 +37,7 @@ jobs:
       - name: Build PROS project
         run: |
           USE_PACKAGE=0 pros make USE_PACKAGE=0
-          USE_PACKAGE=1 pros make USE_PACKAGE_1
+          USE_PACKAGE=1 pros make USE_PACKAGE=1
 
       - name: Upload binaries
         uses: actions/upload-artifact@v6
