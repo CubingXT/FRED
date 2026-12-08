@@ -12,7 +12,7 @@ void brakeDrive() {
     drivetrain::right.brake();
 }
 
-void fredlibx::driveForward(double targetInches, double maxSpeed = 50.8, u_int32_t timeout = 2500) {
+void fredlibx::driveForward(double targetInches, double maxSpeed, u_int32_t timeout) {
     double startPos = fredlibx::ticksToInches(odom::vertSens.get_position());
     double targetHeading = odom::inertialSensor.get_rotation(); // lock onto starting angle
     
@@ -45,7 +45,7 @@ void fredlibx::driveForward(double targetInches, double maxSpeed = 50.8, u_int32
     brakeDrive();
 }
 
-void fredlibx::turnToHeading(double targetDeg, double maxSpeed = 50.8, u_int32_t timeout = 1500) {
+void fredlibx::turnToHeading(double targetDeg, double maxSpeed, u_int32_t timeout) {
     double prevError = 0.0;
     u_int32_t elapsed = 0;
 
