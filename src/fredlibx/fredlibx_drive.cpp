@@ -1,7 +1,7 @@
 #include "main.h"
 #include <sys/types.h>
 
-double wrap_deg(double deg) {
+double wrapDeg(double deg) {
     while (deg > 180.0) deg -= 360.0;
     while (deg < -180.0) deg += 360.0;
     return deg;
@@ -16,7 +16,7 @@ void fredlibx::driveForward(double targetInches, double maxSpeed, u_int32_t time
     double startPos = fredlibx::ticksToInches(odom::vertSens.get_position());
     double targetHeading = odom::inertialSensor.get_rotation(); // lock onto starting angle
     
-    double prevError = 0.0;
+    double prevError = targetInches;
     u_int32_t elapsed = 0;
 
     while (elapsed < timeout) {
@@ -31,8 +31,8 @@ void fredlibx::driveForward(double targetInches, double maxSpeed, u_int32_t time
         speed = std::clamp(speed, -maxSpeed, maxSpeed);
 
         // straight line correction using inertial to prevent fred tokyo drift
-        double heading_error = wrap_deg(targetHeading - odom::inertialSensor.get_rotation());
-        double turnCorrection = heading_error * tuning::HEADING_HOLD_KP;
+        double headingError = wrapDeg(targetHeading - odom::inertialSensor.get_rotation());
+        double turnCorrection = headingError * tuning::HEADING_HOLD_KP;
 
         // inertial rotation is clockwise positive positive error means turn right
         drivetrain::left.move(speed + turnCorrection);
@@ -46,11 +46,11 @@ void fredlibx::driveForward(double targetInches, double maxSpeed, u_int32_t time
 }
 
 void fredlibx::turnToHeading(double targetDeg, double maxSpeed, u_int32_t timeout) {
-    double prevError = 0.0;
+    double prevError = wrapDeg(targetDeg - odom::inertialSensor.get_rotation());
     u_int32_t elapsed = 0;
 
     while (elapsed < timeout) {
-        double error = wrap_deg(targetDeg - odom::inertialSensor.get_rotation());
+        double error = wrapDeg(targetDeg - odom::inertialSensor.get_rotation());
 
         // exit if fred within 1 degree
         if (std::abs(error) < 1.0) break;
