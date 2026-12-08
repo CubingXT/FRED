@@ -2,6 +2,7 @@
 #define FREDLIBX_TUNING_HPP
 
 namespace tuning {
+    
     constexpr double VERT_OFFSET = 5;
     constexpr double HORIZ_OFFSET = 5;
     
