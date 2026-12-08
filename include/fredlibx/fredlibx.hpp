@@ -38,7 +38,7 @@ namespace fredlibx {
      * @param speed Motor power (-127 to 127). Positive moves up, negative moves down.
      * @param time  Duration to run the motors in milliseconds.
      */
-    void moveArm(int speed, int time);
+    void moveArm(int speed, u_int32_t time);
 }
 
 #endif
