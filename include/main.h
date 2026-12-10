@@ -53,8 +53,6 @@
 
 #include "api.h"
 
-#include <sys/types.h>
-
 // IWYU pragma: end_exports
 
 /**
@@ -97,6 +95,7 @@ void opcontrol(void);
 #include <array>
 #include <string>
 #include <cmath>
+#include <cstdint>
 // IWYU pragma: end_exports
 
 #endif
