@@ -1,5 +1,4 @@
 #include "main.h"
-#include <sys/types.h>
 
 double wrapDeg(double deg) {
     while (deg > 180.0) deg -= 360.0;
@@ -12,12 +11,12 @@ void brakeDrive() {
     drivetrain::right.brake();
 }
 
-void fredlibx::driveForward(double targetInches, double maxSpeed, u_int32_t timeout) {
+void fredlibx::driveForward(double targetInches, double maxSpeed, uint32_t timeout) {
     double startPos = fredlibx::ticksToInches(odom::vertSens.get_position());
     double targetHeading = odom::inertialSensor.get_rotation(); // lock onto starting angle
     
     double prevError = targetInches;
-    u_int32_t elapsed = 0;
+    uint32_t elapsed = 0;
 
     while (elapsed < timeout) {
         double currentDist = fredlibx::ticksToInches(odom::vertSens.get_position()) - startPos;
@@ -45,9 +44,9 @@ void fredlibx::driveForward(double targetInches, double maxSpeed, u_int32_t time
     brakeDrive();
 }
 
-void fredlibx::turnToHeading(double targetDeg, double maxSpeed, u_int32_t timeout) {
+void fredlibx::turnToHeading(double targetDeg, double maxSpeed, uint32_t timeout) {
     double prevError = wrapDeg(targetDeg - odom::inertialSensor.get_rotation());
-    u_int32_t elapsed = 0;
+    uint32_t elapsed = 0;
 
     while (elapsed < timeout) {
         double error = wrapDeg(targetDeg - odom::inertialSensor.get_rotation());
