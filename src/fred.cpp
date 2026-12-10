@@ -1,8 +1,5 @@
 #include "main.h"
 
-// // Magic number for left motor
-// static constexpr double LEFT_MOTOR_NERF = 0.9;
-
 // Magic number for right arm lowering
 static constexpr double RIGHT_ARM_LOWER_NERF = 0.8;
 
