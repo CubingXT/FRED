@@ -4,41 +4,43 @@
 #include "api.h"
 
 namespace ctrlr {
-    
+
+    using Analog = pros::controller_analog_e_t;
+    using Digital = pros::controller_digital_e_t;
+
     // Joysticks
 
-    constexpr pros::controller_analog_e_t RS_X = pros::E_CONTROLLER_ANALOG_RIGHT_X;
-    constexpr pros::controller_analog_e_t RS_Y = pros::E_CONTROLLER_ANALOG_RIGHT_Y;
-    constexpr pros::controller_analog_e_t LS_X = pros::E_CONTROLLER_ANALOG_LEFT_X;
-    constexpr pros::controller_analog_e_t LS_Y = pros::E_CONTROLLER_ANALOG_LEFT_Y;
+    constexpr Analog RS_X = pros::E_CONTROLLER_ANALOG_RIGHT_X;
+    constexpr Analog RS_Y = pros::E_CONTROLLER_ANALOG_RIGHT_Y;
+    constexpr Analog LS_X = pros::E_CONTROLLER_ANALOG_LEFT_X;
+    constexpr Analog LS_Y = pros::E_CONTROLLER_ANALOG_LEFT_Y;
     
     // Triggers
 
-    constexpr pros::controller_digital_e_t R1 = pros::E_CONTROLLER_DIGITAL_R1;
-    constexpr pros::controller_digital_e_t R2 = pros::E_CONTROLLER_DIGITAL_R2;
-    constexpr pros::controller_digital_e_t L1 = pros::E_CONTROLLER_DIGITAL_L1;
-    constexpr pros::controller_digital_e_t L2 = pros::E_CONTROLLER_DIGITAL_L2;
+    constexpr Digital R1 = pros::E_CONTROLLER_DIGITAL_R1;
+    constexpr Digital R2 = pros::E_CONTROLLER_DIGITAL_R2;
+    constexpr Digital L1 = pros::E_CONTROLLER_DIGITAL_L1;
+    constexpr Digital L2 = pros::E_CONTROLLER_DIGITAL_L2;
 
     // D-Pad
 
-    constexpr pros::controller_digital_e_t UP = pros::E_CONTROLLER_DIGITAL_UP;
-    constexpr pros::controller_digital_e_t DOWN = pros::E_CONTROLLER_DIGITAL_DOWN;
-    constexpr pros::controller_digital_e_t LEFT = pros::E_CONTROLLER_DIGITAL_LEFT;
-    constexpr pros::controller_digital_e_t RIGHT = pros::E_CONTROLLER_DIGITAL_RIGHT;
+    constexpr Digital UP = pros::E_CONTROLLER_DIGITAL_UP;
+    constexpr Digital DOWN = pros::E_CONTROLLER_DIGITAL_DOWN;
+    constexpr Digital LEFT = pros::E_CONTROLLER_DIGITAL_LEFT;
+    constexpr Digital RIGHT = pros::E_CONTROLLER_DIGITAL_RIGHT;
 
     // Face buttons
     
-    constexpr pros::controller_digital_e_t A = pros::E_CONTROLLER_DIGITAL_A;
-    constexpr pros::controller_digital_e_t B = pros::E_CONTROLLER_DIGITAL_B;
-    constexpr pros::controller_digital_e_t X = pros::E_CONTROLLER_DIGITAL_X;
-    constexpr pros::controller_digital_e_t Y = pros::E_CONTROLLER_DIGITAL_Y;
+    constexpr Digital A = pros::E_CONTROLLER_DIGITAL_A;
+    constexpr Digital B = pros::E_CONTROLLER_DIGITAL_B;
+    constexpr Digital X = pros::E_CONTROLLER_DIGITAL_X;
+    constexpr Digital Y = pros::E_CONTROLLER_DIGITAL_Y;
 
     // Helper functions
 
-    // Runs callback when detects that button was pressed
-    bool pressed(pros::controller_digital_e_t button);
-    bool pressing(pros::controller_digital_e_t button);
-    int getStick(pros::controller_analog_e_t axis);
+    bool pressed(Digital button);
+    bool pressing(Digital button);
+    int getStick(Analog axis);
     int print(std::uint8_t line, std::uint8_t col, const std::string &str);
     int clear();
 }
