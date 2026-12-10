@@ -1,13 +1,13 @@
 #include "main.h"
 
-bool ctrlr::pressed(pros::controller_digital_e_t button) { 
+bool ctrlr::pressed(Digital button) { 
     return master.get_digital_new_press(button); 
 }
 
-bool ctrlr::pressing(pros::controller_digital_e_t button) {
+bool ctrlr::pressing(Digital button) {
     return master.get_digital(button); 
 } 
-int ctrlr::getStick(pros::controller_analog_e_t axis) {
+int ctrlr::getStick(Analog axis) {
     return master.get_analog(axis);  
 } 
 
