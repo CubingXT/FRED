@@ -58,3 +58,13 @@ void fred::updateArm() {
         arm::right.brake();
     }
 }
+
+// User control
+void opcontrol() {
+	while (true) {
+		fred::updateDrive();
+		fred::updateClaw();
+		fred::updateArm();
+		pros::delay(20);
+	}
+}
