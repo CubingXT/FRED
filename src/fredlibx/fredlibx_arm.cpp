@@ -1,6 +1,6 @@
 #include "main.h"
 
-void fredlibx::moveArm(int speed, u_int32_t time) {
+void fredlibx::moveArm(int speed, uint32_t time) {
     arm::left.move(speed);
     
     // If speed is positive (lifting), scale right motor to 70% to keep arm level;
