@@ -1,5 +1,6 @@
 #include "main.h"
 
+// if lifting 72. if down -127
 void fredlibx::moveArm(int speed, uint32_t time) {
     arm::left.move(speed);
     
