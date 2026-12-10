@@ -10,31 +10,31 @@ namespace ctrlr {
 
     // Joysticks
 
-    constexpr Analog RS_X = pros::E_CONTROLLER_ANALOG_RIGHT_X;
-    constexpr Analog RS_Y = pros::E_CONTROLLER_ANALOG_RIGHT_Y;
-    constexpr Analog LS_X = pros::E_CONTROLLER_ANALOG_LEFT_X;
-    constexpr Analog LS_Y = pros::E_CONTROLLER_ANALOG_LEFT_Y;
+    constexpr Analog RS_X = Analog::E_CONTROLLER_ANALOG_RIGHT_X;
+    constexpr Analog RS_Y = Analog::E_CONTROLLER_ANALOG_RIGHT_Y;
+    constexpr Analog LS_X = Analog::E_CONTROLLER_ANALOG_LEFT_X;
+    constexpr Analog LS_Y = Analog::E_CONTROLLER_ANALOG_LEFT_Y;
     
     // Triggers
 
-    constexpr Digital R1 = pros::E_CONTROLLER_DIGITAL_R1;
-    constexpr Digital R2 = pros::E_CONTROLLER_DIGITAL_R2;
-    constexpr Digital L1 = pros::E_CONTROLLER_DIGITAL_L1;
-    constexpr Digital L2 = pros::E_CONTROLLER_DIGITAL_L2;
+    constexpr Digital R1 = Digital::E_CONTROLLER_DIGITAL_R1;
+    constexpr Digital R2 = Digital::E_CONTROLLER_DIGITAL_R2;
+    constexpr Digital L1 = Digital::E_CONTROLLER_DIGITAL_L1;
+    constexpr Digital L2 = Digital::E_CONTROLLER_DIGITAL_L2;
 
     // D-Pad
 
-    constexpr Digital UP = pros::E_CONTROLLER_DIGITAL_UP;
-    constexpr Digital DOWN = pros::E_CONTROLLER_DIGITAL_DOWN;
-    constexpr Digital LEFT = pros::E_CONTROLLER_DIGITAL_LEFT;
-    constexpr Digital RIGHT = pros::E_CONTROLLER_DIGITAL_RIGHT;
+    constexpr Digital UP = Digital::E_CONTROLLER_DIGITAL_UP;
+    constexpr Digital DOWN = Digital::E_CONTROLLER_DIGITAL_DOWN;
+    constexpr Digital LEFT = Digital::E_CONTROLLER_DIGITAL_LEFT;
+    constexpr Digital RIGHT = Digital::E_CONTROLLER_DIGITAL_RIGHT;
 
     // Face buttons
     
-    constexpr Digital A = pros::E_CONTROLLER_DIGITAL_A;
-    constexpr Digital B = pros::E_CONTROLLER_DIGITAL_B;
-    constexpr Digital X = pros::E_CONTROLLER_DIGITAL_X;
-    constexpr Digital Y = pros::E_CONTROLLER_DIGITAL_Y;
+    constexpr Digital A = Digital::E_CONTROLLER_DIGITAL_A;
+    constexpr Digital B = Digital::E_CONTROLLER_DIGITAL_B;
+    constexpr Digital X = Digital::E_CONTROLLER_DIGITAL_X;
+    constexpr Digital Y = Digital::E_CONTROLLER_DIGITAL_Y;
 
     // Helper functions
 
