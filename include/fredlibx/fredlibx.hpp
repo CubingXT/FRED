@@ -1,6 +1,7 @@
 #ifndef FREDLIBX_H
 #define FREDLIBX_H
 
+#include <cmath>
 #include <cstdint>
 
 namespace fredlibx {
@@ -13,7 +14,10 @@ namespace fredlibx {
      * Converts centidegrees to inches
      * @param centidegrees the number of centidegrees outputted by odom
      */
-    double ticksToInches(int32_t centidegrees);
+    constexpr double ticksToInches(int32_t centidegrees) { 
+        constexpr double wheelCircumference = 2.75 * M_PI;
+        return (centidegrees / 36000.0) * wheelCircumference;
+    }
 
     /**
      * Drives the robot x inches and then waits y msec

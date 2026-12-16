@@ -1,14 +1,10 @@
 #include "main.h"
 
-constexpr double WHEEL_DIAMETER = 2.75;
-const double WHEEL_CIRCUMFERENCE = WHEEL_DIAMETER * M_PI;
-
 double globalX = 0.0;
 double globalY = 0.0;
 double globalTheta = 0.0;
 
 // Centidegrees to inches
-double fredlibx::ticksToInches(int32_t centidegrees) { return (centidegrees / 36000.0) * WHEEL_CIRCUMFERENCE; }
 
 void fredlibx::odometry() {
     double prevVert = fredlibx::ticksToInches(odom::vertSens.get_position());
