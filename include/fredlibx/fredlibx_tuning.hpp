@@ -2,15 +2,17 @@
 #define FREDLIBX_TUNING_HPP
 
 namespace tuning {
-    constexpr double VERT_OFFSET = 5;
-    constexpr double HORIZ_OFFSET = 5;
+
+    constexpr double VERT_OFFSET = 5.0;   // Do not change. Physical measurement.
+    constexpr double HORIZ_OFFSET = 5.0;  // Do not change. Physical measurement.
     
-    constexpr double DRIVE_KP = 8.0;
-    constexpr double DRIVE_KD = 20.0;
-    constexpr double HEADING_HOLD_KP = 1.5;
+    constexpr double DRIVE_KP = 4.0;
+    constexpr double DRIVE_KD = 0.1;
+    constexpr double HEADING_HOLD_KP = 2.0;
 
     constexpr double TURN_KP = 2.2;
-    constexpr double TURN_KD = 12.0;
+    constexpr double TURN_KD = 6.0;
+
 }
 
 #endif

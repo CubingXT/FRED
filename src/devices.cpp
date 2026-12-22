@@ -3,7 +3,7 @@
 pros::v5::Controller master(pros::E_CONTROLLER_MASTER);
 
 pros::v5::Imu odom::inertialSensor(12);
-pros::v5::Rotation odom::vertSens(17);
+pros::v5::Rotation odom::vertSens(-17);
 pros::v5::Rotation odom::horizRot(19);
 
 pros::adi::DigitalOut claw('A');

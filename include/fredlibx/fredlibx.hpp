@@ -1,7 +1,8 @@
 #ifndef FREDLIBX_H
 #define FREDLIBX_H
 
-#include <sys/types.h>
+#include <cmath>
+#include <cstdint>
 
 namespace fredlibx {
     /**
@@ -13,7 +14,10 @@ namespace fredlibx {
      * Converts centidegrees to inches
      * @param centidegrees the number of centidegrees outputted by odom
      */
-    double ticksToInches(int32_t centidegrees);
+    constexpr double ticksToInches(int32_t centidegrees) { 
+        constexpr double wheelCircumference = 2.75 * M_PI;
+        return (centidegrees / 36000.0) * wheelCircumference;
+    }
 
     /**
      * Drives the robot x inches and then waits y msec
@@ -21,7 +25,7 @@ namespace fredlibx {
      * @param maxSpeed how fast fred scoots his ahh
      * @param timeout how long robot waits
      */
-    void driveForward(double targetInches, double maxSpeed, u_int32_t timeout);
+    void driveForward(double targetInches, double maxSpeed = 63.5, uint32_t timeout = 2500);
 
     /**
      * turns robot x degrees and waits y msec
@@ -29,7 +33,7 @@ namespace fredlibx {
      * @param maxSpeed at the speed of fred
      * @param timeout how long waits
      */
-    void turnToHeading(double targetDeg, double maxSpeed, u_int32_t timeout);
+    void turnToHeading(double targetDeg, double maxSpeed = 63.5, uint32_t timeout = 2500);
 
     /**
      * Moves the robot's arm motors for a fixed duration, compensating for 
@@ -38,7 +42,7 @@ namespace fredlibx {
      * @param speed Motor power (-127 to 127). Positive moves up, negative moves down.
      * @param time  Duration to run the motors in milliseconds.
      */
-    void moveArm(int speed, int time);
+    void moveArm(int speed, uint32_t time);
 }
 
 #endif
